@@ -1,19 +1,9 @@
-resource "aws_instance" "hcp-ec2" {
+resource "aws_instance" "hcp-ec2-pr" {
     ami = "ami-00111452cb3c5dda0"
     instance_type = "t2.micro"
 
     tags = {
-      Name = "HCF_EC2"
-      Owner = "Bhavin"
-    }
-}
-
-resource "aws_instance" "hcp-ec2" {
-    ami = "ami-00111452cb3c5dda0"
-    instance_type = "t2.micro"
-
-    tags = {
-      Name = "HCF_EC2"
+      Name = "HCF_EC2_Public_registry"
       Owner = "Bhavin"
     }
 }
