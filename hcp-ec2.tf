@@ -8,6 +8,14 @@ resource "aws_instance" "hcp-ec2-pr" {
     }
 }
 
+resource "aws_security_group" "test-sg" {
+  name = var.sg_name
+  depends_on = [ aws_instance.hcp-ec2-pr ]
+}
+
+output "sg_id" {
+  value = aws_security_group.test-sg.id
+}
 # Here, This will be push into git repo.
 # The HashiCorp Cloud Plateform HCP will fetch this latest code from git repo and auto plan and apply.
 
